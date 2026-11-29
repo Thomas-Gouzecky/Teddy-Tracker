@@ -24,7 +24,11 @@ export const personService = {
 
 	async addPerson({ name, avatar_url }: { name: string; avatar_url: string | null }): Promise<Person> {
 		const client = createClient();
-		const { data, error } = await client.from("Person").insert({ name, avatar_url }).select().single();
+		const { data, error } = await client
+			.from("Person")
+			.insert({ name, avatar_url, is_deleted: false })
+			.select()
+			.single();
 		if (error) {
 			throw new Error(error.message);
 		}
