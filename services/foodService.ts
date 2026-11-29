@@ -1,8 +1,10 @@
-import { createClient } from "@/lib/supabase/server";
+"use client";
+
+import { createClient } from "@/lib/supabase/client";
 
 export const foodService = {
 	async getAllFoods(): Promise<Food[]> {
-		const client = await createClient();
+		const client = createClient();
 		const { data, error } = await client.from("Food").select("*").order("created_at", { ascending: false });
 
 		if (error) {
