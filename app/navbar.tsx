@@ -24,16 +24,7 @@ export default function Navbar() {
 					>
 						Tracker
 					</Link>
-					{isAuthenticated === null ? null : isAuthenticated ? (
-						<LogoutButton />
-					) : (
-						<Link
-							href="/login"
-							className="text-gray-300 hover:text-white"
-						>
-							Login
-						</Link>
-					)}
+					{isAuthenticated === null ? null : isAuthenticated ? <LogoutButton /> : null}
 				</div>
 			</div>
 		</nav>
