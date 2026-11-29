@@ -17,4 +17,28 @@ export const foodService = {
 			created_at: food.created_at,
 		}));
 	},
+	async addFood(item: string): Promise<Food> {
+		const client = createClient();
+		const { data, error } = await client.from("Food").insert({ item }).select().single();
+
+		if (error) {
+			throw new Error(`Error adding food: ${error.message}`);
+		}
+
+		return {
+			id: data.id,
+			item: data.item,
+			created_at: data.created_at,
+		};
+	},
+	async deleteFood(id: string): Promise<void> {
+		const client = createClient();
+		const { error } = await client.from("Food").delete().eq("id", id);
+
+		if (error) {
+			throw new Error(`Error deleting food: ${error.message}`);
+		}
+
+		return;
+	},
 };

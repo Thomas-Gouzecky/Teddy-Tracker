@@ -1,5 +1,5 @@
 type Food = {
-	id: uuid;
+	id: string;
 	item: string | null;
 	created_at: Timestamp;
 };
