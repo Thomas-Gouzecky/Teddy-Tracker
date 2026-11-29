@@ -14,7 +14,7 @@ export const foodService = {
 		return data.map((food) => ({
 			id: food.id,
 			item: food.item,
-			created_at: food.created_at,
+			created_at: new Date(food.created_at),
 		}));
 	},
 	async addFood(item: string): Promise<Food> {
@@ -28,7 +28,7 @@ export const foodService = {
 		return {
 			id: data.id,
 			item: data.item,
-			created_at: data.created_at,
+			created_at: new Date(data.created_at),
 		};
 	},
 	async deleteFood(id: string): Promise<void> {
