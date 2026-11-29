@@ -19,6 +19,12 @@ export default function Navbar() {
 						Home
 					</Link>
 					<Link
+						href="/users"
+						className="text-gray-300 hover:text-white"
+					>
+						Users
+					</Link>
+					<Link
 						href="/tracker"
 						className="text-gray-300 hover:text-white"
 					>
