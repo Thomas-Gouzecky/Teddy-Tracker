@@ -18,17 +18,17 @@ export type Database = {
         Row: {
           created_at: string
           id: string
-          item: string | null
+          item: string
         }
         Insert: {
           created_at?: string
           id?: string
-          item?: string | null
+          item?: string
         }
         Update: {
           created_at?: string
           id?: string
-          item?: string | null
+          item?: string
         }
         Relationships: []
       }
@@ -66,25 +66,25 @@ export type Database = {
       }
       Person: {
         Row: {
-          avatar: string | null
+          avatar_url: string | null
           created_at: string
-          deleted: boolean | null
           id: string
-          name: string | null
+          is_deleted: boolean | null
+          name: string
         }
         Insert: {
-          avatar?: string | null
+          avatar_url?: string | null
           created_at?: string
-          deleted?: boolean | null
           id?: string
-          name?: string | null
+          is_deleted?: boolean | null
+          name?: string
         }
         Update: {
-          avatar?: string | null
+          avatar_url?: string | null
           created_at?: string
-          deleted?: boolean | null
           id?: string
-          name?: string | null
+          is_deleted?: boolean | null
+          name?: string
         }
         Relationships: []
       }
