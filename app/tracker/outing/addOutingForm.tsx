@@ -1,7 +1,11 @@
+"use client";
+
 import { useCreateOuting } from "@/hooks/outings/use-create-outing";
+import { usePeople } from "@/hooks/people/use-people";
 
 export default function AddOutingForm() {
 	const createOutingMutation = useCreateOuting();
+	const { data: users, isLoading, isError } = usePeople();
 
 	function handleAddOuting(pee: boolean, poop: boolean, person_id: string) {
 		createOutingMutation.mutate({ pee, poop, person_id });
@@ -20,12 +24,21 @@ export default function AddOutingForm() {
 			}}
 			className="mt-4"
 		>
-			<input
-				type="text"
-				name="person"
-				placeholder="Enter person"
-				className="border border-gray-300 rounded px-2 py-1 mr-2"
-			/>
+			<div>
+				{/* Render radio buttons for each person */}
+				{users?.map((user) => (
+					<div key={user.id}>
+						<input
+							type="radio"
+							name="person"
+							value={user.id}
+							id={`person-${user.id}`}
+							className="border border-gray-300 rounded px-2 py-1 mr-2"
+						/>
+						<label htmlFor={`person-${user.id}`}>{user.name}</label>
+					</div>
+				))}
+			</div>
 			<input
 				id="pee"
 				type="radio"

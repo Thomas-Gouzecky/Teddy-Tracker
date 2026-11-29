@@ -9,6 +9,7 @@ type Outing = {
 	pee: boolean;
 	poop: boolean;
 	person_id: string;
+	person: Pick<Person, "id" | "name" | "avatar_url"> | null;
 	created_at: Date;
 };
 

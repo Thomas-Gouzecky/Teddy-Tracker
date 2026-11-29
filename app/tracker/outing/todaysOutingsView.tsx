@@ -17,7 +17,7 @@ export default function TodaysOutingsView() {
 		<ul>
 			{outings?.map((outing) => (
 				<li key={outing.id}>
-					{outing.pee} - {outing.created_at.toLocaleTimeString("en-US")}
+					{outing.person?.name ?? "Unknown person"} - {outing.created_at.toLocaleTimeString("en-US")}
 				</li>
 			))}
 		</ul>

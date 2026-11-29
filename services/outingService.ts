@@ -5,7 +5,10 @@ import { createClient } from "@/lib/supabase/client";
 export const outingService = {
 	async getAllOutings(): Promise<Outing[]> {
 		const client = createClient();
-		const { data, error } = await client.from("Outings").select("*").order("created_at", { ascending: false });
+		const { data, error } = await client
+			.from("Outings")
+			.select("*, person:Person(id, name, avatar_url)")
+			.order("created_at", { ascending: false });
 		if (error) {
 			throw new Error(error.message);
 		}
@@ -16,6 +19,13 @@ export const outingService = {
 			pee: outing.pee || false,
 			poop: outing.poop || false,
 			person_id: outing.person_id,
+			person: outing.person
+				? {
+						id: outing.person.id,
+						name: outing.person.name,
+						avatar_url: outing.person.avatar_url,
+					}
+				: null,
 			created_at: new Date(outing.created_at),
 		}));
 	},
@@ -26,7 +36,7 @@ export const outingService = {
 		today.setHours(0, 0, 0, 0);
 		const { data, error } = await client
 			.from("Outings")
-			.select("*")
+			.select("*, person:Person(id, name, avatar_url)")
 			.gte("created_at", today.toISOString())
 			.order("created_at", { ascending: false });
 
@@ -40,13 +50,24 @@ export const outingService = {
 			pee: outing.pee || false,
 			poop: outing.poop || false,
 			person_id: outing.person_id,
+			person: outing.person
+				? {
+						id: outing.person.id,
+						name: outing.person.name,
+						avatar_url: outing.person.avatar_url,
+					}
+				: null,
 			created_at: new Date(outing.created_at),
 		}));
 	},
 
 	async addOuting({ pee, poop, person_id }: { pee: boolean; poop: boolean; person_id: string }): Promise<Outing> {
 		const client = createClient();
-		const { data, error } = await client.from("Outings").insert({ pee, poop, person_id }).select().single();
+		const { data, error } = await client
+			.from("Outings")
+			.insert({ pee, poop, person_id })
+			.select("*, person:Person(id, name, avatar_url)")
+			.single();
 		if (error) {
 			throw new Error(error.message);
 		}
@@ -55,6 +76,13 @@ export const outingService = {
 			pee: data.pee || false,
 			poop: data.poop || false,
 			person_id: data.person_id,
+			person: data.person
+				? {
+						id: data.person.id,
+						name: data.person.name,
+						avatar_url: data.person.avatar_url,
+					}
+				: null,
 			created_at: new Date(data.created_at),
 		};
 	},
