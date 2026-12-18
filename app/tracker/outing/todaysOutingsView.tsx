@@ -1,8 +1,55 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
+import { Check, Minus } from "lucide-react";
+import {
+	Avatar,
+	AvatarFallback,
+	AvatarImage,
+} from "@/components/ui/avatar";
 import { Skeleton } from "@/components/ui/skeleton";
+import {
+	Table,
+	TableBody,
+	TableCell,
+	TableHead,
+	TableHeader,
+	TableRow,
+} from "@/components/ui/table";
 import { useOutings } from "@/hooks/outings/use-outings";
+
+function getInitials(name: string) {
+	return (
+		name
+			.trim()
+			.split(/\s+/)
+			.slice(0, 2)
+			.map((part) => part.charAt(0).toUpperCase())
+			.join("") || "?"
+	);
+}
+
+function OutingStatusIcon({
+	active,
+	label,
+}: {
+	active: boolean;
+	label: string;
+}) {
+	return (
+		<span
+			role="img"
+			aria-label={`${label}: ${active ? "Yes" : "No"}`}
+			title={`${label}: ${active ? "Yes" : "No"}`}
+			className={active ? "text-primary" : "text-muted-foreground"}
+		>
+			{active ? (
+				<Check className="mx-auto size-4" aria-hidden="true" />
+			) : (
+				<Minus className="mx-auto size-4" aria-hidden="true" />
+			)}
+		</span>
+	);
+}
 
 export default function TodaysOutingsView() {
 	const { data: outings, isLoading, isError, error } = useOutings("today");
@@ -23,39 +70,56 @@ export default function TodaysOutingsView() {
 				</p>
 			) : outings?.length ? (
 				<div className="max-h-72 overflow-y-auto rounded-lg border">
-					<div className="grid grid-cols-[minmax(0,1fr)_auto_auto_auto] gap-2 border-b bg-muted/50 px-3 py-2 text-xs text-muted-foreground">
-						<span>Person</span>
-						<span>Pee</span>
-						<span>Poop</span>
-						<span>Time</span>
-					</div>
-					<ul className="divide-y">
-						{outings.map((outing) => (
-							<li
-								key={outing.id}
-								className="grid grid-cols-[minmax(0,1fr)_auto_auto_auto] items-center gap-2 px-3 py-2"
-							>
-								<span className="min-w-0 truncate text-sm font-medium">
-									{outing.person?.name ?? "Unknown person"}
-								</span>
-								<Badge variant={outing.pee ? "secondary" : "outline"}>
-									{outing.pee ? "Yes" : "No"}
-								</Badge>
-								<Badge variant={outing.poop ? "secondary" : "outline"}>
-									{outing.poop ? "Yes" : "No"}
-								</Badge>
-								<time
-									dateTime={outing.created_at.toISOString()}
-									className="whitespace-nowrap text-xs text-muted-foreground"
-								>
-									{outing.created_at.toLocaleTimeString("en-US", {
-										hour: "numeric",
-										minute: "2-digit",
-									})}
-								</time>
-							</li>
-						))}
-					</ul>
+					<Table className="table-fixed">
+						<TableHeader className="sticky top-0 bg-muted/50">
+							<TableRow>
+								<TableHead>Person</TableHead>
+								<TableHead className="w-14 text-center">Pee</TableHead>
+								<TableHead className="w-14 text-center">Poop</TableHead>
+								<TableHead className="w-24 text-right">Time</TableHead>
+							</TableRow>
+						</TableHeader>
+						<TableBody>
+							{outings.map((outing) => {
+								const personName = outing.person?.name ?? "Unknown person";
+
+								return (
+									<TableRow key={outing.id}>
+										<TableCell>
+											<div className="flex min-w-0 items-center gap-2">
+												<Avatar size="sm" aria-hidden="true">
+													<AvatarImage
+														src={outing.person?.avatar_url ?? undefined}
+														alt=""
+													/>
+													<AvatarFallback>
+														{getInitials(personName)}
+													</AvatarFallback>
+												</Avatar>
+												<span className="truncate font-medium">
+													{personName}
+												</span>
+											</div>
+										</TableCell>
+										<TableCell className="text-center">
+											<OutingStatusIcon active={outing.pee} label="Pee" />
+										</TableCell>
+										<TableCell className="text-center">
+											<OutingStatusIcon active={outing.poop} label="Poop" />
+										</TableCell>
+										<TableCell className="text-right text-xs text-muted-foreground">
+											<time dateTime={outing.created_at.toISOString()}>
+												{outing.created_at.toLocaleTimeString("en-US", {
+													hour: "numeric",
+													minute: "2-digit",
+												})}
+											</time>
+										</TableCell>
+									</TableRow>
+								);
+							})}
+						</TableBody>
+					</Table>
 				</div>
 			) : (
 				<p className="rounded-lg border border-dashed px-3 py-6 text-center text-sm text-muted-foreground">
