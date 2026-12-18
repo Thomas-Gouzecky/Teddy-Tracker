@@ -1,12 +1,6 @@
 "use client";
 
-import {
-	Card,
-	CardContent,
-	CardDescription,
-	CardHeader,
-	CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import AddOutingForm from "./addOutingForm";
 import TodaysOutingsView from "./todaysOutingsView";
 
@@ -18,9 +12,7 @@ export default function OutingSection() {
 					<CardTitle className="text-xl">
 						<h2>Outings</h2>
 					</CardTitle>
-					<CardDescription>
-						Record a bathroom break and see today&apos;s outings.
-					</CardDescription>
+					<CardDescription>Record a bathroom break and see today&apos;s outings.</CardDescription>
 				</CardHeader>
 				<CardContent className="space-y-6 pt-6">
 					<AddOutingForm />
