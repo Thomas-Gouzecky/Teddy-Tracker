@@ -50,7 +50,7 @@ export default function LoginPage() {
 
 							loginMutation.mutate(password, {
 								onSuccess: () => {
-									router.replace("/tracker");
+									router.replace("/");
 									router.refresh();
 								},
 							});

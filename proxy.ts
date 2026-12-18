@@ -42,10 +42,10 @@ export async function proxy(request: NextRequest) {
 	}
 
 	if (user && pathname === "/login") {
-		const trackerUrl = request.nextUrl.clone();
-		trackerUrl.pathname = "/tracker";
-		trackerUrl.search = "";
-		const redirect = NextResponse.redirect(trackerUrl);
+		const homeUrl = request.nextUrl.clone();
+		homeUrl.pathname = "/";
+		homeUrl.search = "";
+		const redirect = NextResponse.redirect(homeUrl);
 		response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));
 		return redirect;
 	}
