@@ -5,13 +5,17 @@ import OutingSection from "./outing/outingSection";
 
 export default function TrackerPage() {
 	return (
-		<div className="flex flex-col items-center justify-center min-h-screen py-2">
-			<h1 className="text-4xl font-bold">Tracker Page</h1>
-			<p className="mt-4 text-lg">This is the tracker page.</p>
-			<div className="mt-8 w-full max-w-2xl flex flex-row gap-4">
+		<main className="w-full flex-1 px-4 py-8 sm:px-6 lg:px-8">
+			<header className="mb-8">
+				<h1 className="text-3xl font-bold tracking-tight">Tracker</h1>
+				<p className="mt-2 text-muted-foreground">
+					Record outings, kibble, and treats.
+				</p>
+			</header>
+			<div className="grid w-full grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
 				<OutingSection />
 				<FoodSection />
 			</div>
-		</div>
+		</main>
 	);
 }

@@ -1,64 +1,125 @@
 "use client";
 
+import { useState } from "react";
 import { useCreateOuting } from "@/hooks/outings/use-create-outing";
 import { usePeople } from "@/hooks/people/use-people";
+import { Button } from "@/components/ui/button";
+import {
+	Field,
+	FieldDescription,
+	FieldError,
+	FieldLabel,
+	FieldSet,
+} from "@/components/ui/field";
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@/components/ui/select";
 
 export default function AddOutingForm() {
 	const createOutingMutation = useCreateOuting();
-	const { data: users, isLoading, isError } = usePeople();
+	const { data: users, isLoading, isError, error } = usePeople();
+	const [personId, setPersonId] = useState<string | null>(null);
+	const [pee, setPee] = useState(false);
+	const [poop, setPoop] = useState(false);
 
-	function handleAddOuting(pee: boolean, poop: boolean, person_id: string) {
-		createOutingMutation.mutate({ pee, poop, person_id });
-	}
+	const isFormLocked = createOutingMutation.isPending;
+	const isPersonSelectDisabled =
+		isFormLocked || isLoading || isError || !users?.length;
 
 	return (
 		<form
-			onSubmit={(e) => {
-				e.preventDefault();
-				const formData = new FormData(e.currentTarget);
-				const person = formData.get("person") as string;
-				const pee = formData.get("pee") === "true";
-				const poop = formData.get("poop") === "true";
-				handleAddOuting(pee, poop, person);
-				e.currentTarget.reset();
+			onSubmit={(event) => {
+				event.preventDefault();
+				if (!personId || isFormLocked) {
+					return;
+				}
+
+				createOutingMutation.mutate(
+					{ pee, poop, person_id: personId },
+					{
+						onSuccess: () => {
+							setPersonId(null);
+							setPee(false);
+							setPoop(false);
+						},
+					},
+				);
 			}}
-			className="mt-4"
+			className="space-y-4"
 		>
-			<div>
-				{/* Render radio buttons for each person */}
-				{users?.map((user) => (
-					<div key={user.id}>
-						<input
-							type="radio"
-							name="person"
-							value={user.id}
-							id={`person-${user.id}`}
-							className="border border-gray-300 rounded px-2 py-1 mr-2"
-						/>
-						<label htmlFor={`person-${user.id}`}>{user.name}</label>
-					</div>
-				))}
-			</div>
-			<input
-				id="pee"
-				type="radio"
-				name="pee"
-				value="false"
-			/>
-			<label htmlFor="pee">Pee</label>
-			<input
-				id="poop"
-				type="radio"
-				name="poop"
-				value="false"
-			/>
-			<label htmlFor="poop">Poop</label>
-			<button
+			<FieldSet disabled={isFormLocked}>
+				<div className="grid grid-cols-2 gap-3">
+					<Field className="col-span-2">
+						<FieldLabel htmlFor="outing-person">Person</FieldLabel>
+						<Select
+							value={personId}
+							onValueChange={setPersonId}
+							disabled={isPersonSelectDisabled}
+						>
+							<SelectTrigger id="outing-person" className="w-full">
+								<SelectValue
+									placeholder={
+										isLoading ? "Loading people..." : "Select a person"
+									}
+								/>
+							</SelectTrigger>
+							<SelectContent>
+								{users?.map((user) => (
+									<SelectItem key={user.id} value={user.id}>
+										{user.name}
+									</SelectItem>
+								))}
+							</SelectContent>
+						</Select>
+						{isError && (
+							<FieldError>
+								Unable to load people: {error.message}
+							</FieldError>
+						)}
+						{!isLoading && !isError && users?.length === 0 && (
+							<FieldDescription>
+								Add a person before recording an outing.
+							</FieldDescription>
+						)}
+					</Field>
+
+					<Button
+						type="button"
+						variant={pee ? "default" : "outline"}
+						className="size-14 justify-self-center rounded-full p-0"
+						aria-pressed={pee}
+						disabled={isFormLocked}
+						onClick={() => setPee((value) => !value)}
+					>
+						Pee
+					</Button>
+					<Button
+						type="button"
+						variant={poop ? "default" : "outline"}
+						className="size-14 justify-self-center rounded-full p-0"
+						aria-pressed={poop}
+						disabled={isFormLocked}
+						onClick={() => setPoop((value) => !value)}
+					>
+						Poop
+					</Button>
+				</div>
+			</FieldSet>
+
+			{createOutingMutation.isError && (
+				<FieldError>{createOutingMutation.error.message}</FieldError>
+			)}
+			<Button
 				type="submit"
-				className="bg-blue-500 text-white px-4 py-2 rounded"
+				className="w-full"
+				disabled={!personId || isPersonSelectDisabled || isFormLocked}
 			>
-				Add Outing
-			</button>
+				{isFormLocked ? "Publishing..." : "Publish"}
+			</Button>
 		</form>
 	);
 }
