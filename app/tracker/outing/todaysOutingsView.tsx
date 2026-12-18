@@ -1,6 +1,12 @@
 "use client";
 
-import { Check, Minus, Trash2 } from "lucide-react";
+import {
+	Check,
+	Clock3,
+	Minus,
+	Trash2,
+	UserRound,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
 	Avatar,
@@ -60,7 +66,7 @@ export default function TodaysOutingsView() {
 	return (
 		<section aria-labelledby="todays-outings-heading" className="space-y-3">
 			<h3 id="todays-outings-heading" className="font-medium">
-				Today&apos;s outings
+				Today&apos;s outings <span aria-hidden="true">🐾</span>
 			</h3>
 			{isLoading ? (
 				<div className="space-y-2" aria-label="Loading outings">
@@ -74,13 +80,40 @@ export default function TodaysOutingsView() {
 			) : outings?.length ? (
 				<div className="max-h-72 overflow-y-auto rounded-lg border">
 					<Table className="table-fixed">
+						<colgroup>
+							<col />
+							<col className="w-20" />
+							<col className="w-20" />
+							<col className="w-28" />
+							<col className="w-14" />
+						</colgroup>
 						<TableHeader className="sticky top-0 bg-muted/50">
 							<TableRow>
-								<TableHead>Person</TableHead>
-								<TableHead className="w-14 text-center">Pee</TableHead>
-								<TableHead className="w-14 text-center">Poop</TableHead>
-								<TableHead className="w-24 text-right">Time</TableHead>
-								<TableHead className="w-14 text-right">
+								<TableHead>
+									<span className="flex h-10 w-full items-center gap-1.5 leading-none">
+										<UserRound className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+										Person
+									</span>
+								</TableHead>
+								<TableHead className="text-center">
+									<span className="flex h-10 w-full items-center justify-center gap-1.5 leading-none">
+										<span className="text-base leading-none" aria-hidden="true">💧</span>
+										Pee
+									</span>
+								</TableHead>
+								<TableHead className="text-center">
+									<span className="flex h-10 w-full items-center justify-center gap-1.5 leading-none">
+										<span className="text-base leading-none" aria-hidden="true">💩</span>
+										Poop
+									</span>
+								</TableHead>
+								<TableHead className="text-right">
+									<span className="flex h-10 w-full items-center justify-end gap-1.5 leading-none">
+										<Clock3 className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+										Time
+									</span>
+								</TableHead>
+								<TableHead className="text-right">
 									<span className="sr-only">Actions</span>
 								</TableHead>
 							</TableRow>
