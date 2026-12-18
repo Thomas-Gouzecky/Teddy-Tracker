@@ -1,6 +1,7 @@
 "use client";
 
-import { Check, Minus } from "lucide-react";
+import { Check, Minus, Trash2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
 	Avatar,
 	AvatarFallback,
@@ -15,6 +16,7 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
+import { useDeleteOuting } from "@/hooks/outings/use-delete-outing";
 import { useOutings } from "@/hooks/outings/use-outings";
 
 function getInitials(name: string) {
@@ -53,6 +55,7 @@ function OutingStatusIcon({
 
 export default function TodaysOutingsView() {
 	const { data: outings, isLoading, isError, error } = useOutings("today");
+	const deleteOutingMutation = useDeleteOuting();
 
 	return (
 		<section aria-labelledby="todays-outings-heading" className="space-y-3">
@@ -77,6 +80,9 @@ export default function TodaysOutingsView() {
 								<TableHead className="w-14 text-center">Pee</TableHead>
 								<TableHead className="w-14 text-center">Poop</TableHead>
 								<TableHead className="w-24 text-right">Time</TableHead>
+								<TableHead className="w-14 text-right">
+									<span className="sr-only">Actions</span>
+								</TableHead>
 							</TableRow>
 						</TableHeader>
 						<TableBody>
@@ -115,6 +121,22 @@ export default function TodaysOutingsView() {
 												})}
 											</time>
 										</TableCell>
+										<TableCell className="text-right">
+											<Button
+												type="button"
+												variant="ghost"
+												size="icon-lg"
+												className="text-muted-foreground hover:text-destructive"
+												aria-label={`Delete outing for ${personName}`}
+												title={`Delete outing for ${personName}`}
+												disabled={deleteOutingMutation.isPending}
+												onClick={() =>
+													deleteOutingMutation.mutate(outing.id)
+												}
+											>
+												<Trash2 aria-hidden="true" />
+											</Button>
+										</TableCell>
 									</TableRow>
 								);
 							})}
@@ -124,6 +146,11 @@ export default function TodaysOutingsView() {
 			) : (
 				<p className="rounded-lg border border-dashed px-3 py-6 text-center text-sm text-muted-foreground">
 					No outings recorded today.
+				</p>
+			)}
+			{deleteOutingMutation.isError && (
+				<p role="alert" className="text-sm text-destructive">
+					Unable to delete outing: {deleteOutingMutation.error.message}
 				</p>
 			)}
 		</section>
