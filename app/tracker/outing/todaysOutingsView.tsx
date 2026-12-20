@@ -79,13 +79,13 @@ export default function TodaysOutingsView() {
 				</p>
 			) : outings?.length ? (
 				<div className="max-h-72 overflow-y-auto rounded-lg border">
-					<Table className="table-fixed">
+					<Table className="table-fixed [&_th]:px-1 [&_td]:p-1 sm:[&_th]:px-2 sm:[&_td]:p-2">
 						<colgroup>
 							<col />
-							<col className="w-20" />
-							<col className="w-20" />
-							<col className="w-28" />
-							<col className="w-14" />
+							<col className="w-14 sm:w-20" />
+							<col className="w-16 sm:w-20" />
+							<col className="w-20 sm:w-28" />
+							<col className="w-12 sm:w-14" />
 						</colgroup>
 						<TableHeader className="sticky top-0 bg-muted/50">
 							<TableRow>
