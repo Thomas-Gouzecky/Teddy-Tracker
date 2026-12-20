@@ -162,7 +162,7 @@ export default function AddOutingForm() {
 						<Button
 							type="button"
 							variant={pee ? "default" : "outline"}
-							className="h-12 w-full rounded-md p-0 text-sm font-bold"
+							className="h-12 w-full rounded-md p-0 text-sm font-bold sm:text-base"
 							aria-pressed={pee}
 							disabled={isFormLocked}
 							onClick={() => setPee((value) => !value)}
@@ -172,7 +172,7 @@ export default function AddOutingForm() {
 						<Button
 							type="button"
 							variant={poop ? "default" : "outline"}
-							className="h-12 w-full rounded-md p-0 text-sm font-bold"
+							className="h-12 w-full rounded-md p-0 text-sm font-bold sm:text-base"
 							aria-pressed={poop}
 							disabled={isFormLocked}
 							onClick={() => setPoop((value) => !value)}
@@ -181,7 +181,7 @@ export default function AddOutingForm() {
 						</Button>
 						<Button
 							type="submit"
-							className="h-12 w-full px-1 text-sm font-bold"
+							className="h-12 w-full px-1 text-sm font-bold sm:text-base"
 							disabled={!personId || isPersonSelectDisabled || isFormLocked}
 						>
 							{isFormLocked ? "Saving..." : "Publish"}
