@@ -167,6 +167,7 @@ export default function AddOutingForm() {
 							disabled={isFormLocked}
 							onClick={() => setPee((value) => !value)}
 						>
+							<span aria-hidden="true">💧</span>
 							Pee
 						</Button>
 						<Button
@@ -177,6 +178,7 @@ export default function AddOutingForm() {
 							disabled={isFormLocked}
 							onClick={() => setPoop((value) => !value)}
 						>
+							<span aria-hidden="true">💩</span>
 							Poop
 						</Button>
 						<Button

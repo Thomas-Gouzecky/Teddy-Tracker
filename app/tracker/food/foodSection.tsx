@@ -1,25 +1,12 @@
 "use client";
 
 import { Clock3, Trash2 } from "lucide-react";
-import {
-	Card,
-	CardContent,
-	CardDescription,
-	CardHeader,
-	CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useFoods } from "@/hooks/foods/use-foods";
 import { useDeleteFood } from "@/hooks/foods/use-delete-food";
 import { useCreateFood } from "@/hooks/foods/use-create-food";
-import {
-	Table,
-	TableBody,
-	TableCell,
-	TableHead,
-	TableHeader,
-	TableRow,
-} from "@/components/ui/table";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 export default function FoodSection() {
 	const { data: foods, isLoading, isError, error } = useFoods();
@@ -39,31 +26,38 @@ export default function FoodSection() {
 			<Card className="h-full">
 				<CardHeader className="border-b">
 					<CardTitle className="text-xl">
-						<h2>Kibble / Treats</h2>
+						<h2>
+							Kibble / Treats <span aria-hidden="true">🥣</span>
+						</h2>
 					</CardTitle>
-					<CardDescription>
-						Log food and treats for Teddy.
-					</CardDescription>
+					<CardDescription>Log food and treats for Teddy.</CardDescription>
 				</CardHeader>
 				<CardContent className="space-y-6 pt-6">
 					<div className="grid min-h-14 grid-cols-3 items-center gap-2">
-						{["Kibble", "Denta", "Milkbone"].map((item) => (
+						{[
+							{ item: "Kibble", emoji: "🥣" },
+							{ item: "Denta", emoji: "🍭" },
+							{ item: "Milkbone", emoji: "🦴" },
+						].map(({ item, emoji }) => (
 							<Button
 								key={item}
 								type="button"
-								className="h-12 min-w-0 px-1 text-sm font-bold sm:text-base"
+								className="h-12 min-w-0 gap-1 px-0 text-sm font-bold sm:text-base"
 								disabled={createFoodMutation.isPending}
 								onClick={() => handleAddFood(item)}
 							>
-								{createFoodMutation.isPending &&
-								createFoodMutation.variables === item
+								{createFoodMutation.variables !== item && <span aria-hidden="true">{emoji}</span>}
+								{createFoodMutation.isPending && createFoodMutation.variables === item
 									? "Adding..."
 									: item}
 							</Button>
 						))}
 					</div>
 					{createFoodMutation.isError && (
-						<p role="alert" className="text-sm text-destructive">
+						<p
+							role="alert"
+							className="text-sm text-destructive"
+						>
 							Unable to add food: {createFoodMutation.error.message}
 						</p>
 					)}
@@ -71,7 +65,10 @@ export default function FoodSection() {
 						aria-labelledby="food-history-heading"
 						className="space-y-3"
 					>
-						<h3 id="food-history-heading" className="font-medium">
+						<h3
+							id="food-history-heading"
+							className="font-medium"
+						>
 							Food history
 						</h3>
 						{isLoading ? (
@@ -96,9 +93,7 @@ export default function FoodSection() {
 									<TableHeader className="sticky top-0 bg-muted/50">
 										<TableRow>
 											<TableHead>
-												<span className="flex h-10 w-full items-center leading-none">
-													Food
-												</span>
+												<span className="flex h-10 w-full items-center leading-none">Food</span>
 											</TableHead>
 											<TableHead className="text-right">
 												<span className="flex h-10 w-full items-center justify-end gap-1.5 leading-none">
@@ -156,7 +151,10 @@ export default function FoodSection() {
 						)}
 					</section>
 					{deleteFoodMutation.isError && (
-						<p role="alert" className="text-sm text-destructive">
+						<p
+							role="alert"
+							className="text-sm text-destructive"
+						>
 							Unable to delete food: {deleteFoodMutation.error.message}
 						</p>
 					)}
