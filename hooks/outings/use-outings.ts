@@ -13,7 +13,7 @@ export function useOutings(scope: "all" | "today" = "all") {
 		const supabase = createClient();
 		const channel = supabase
 			.channel("outing-table-changes")
-			.on("postgres_changes", { event: "*", schema: "public", table: "Outing" }, () => {
+			.on("postgres_changes", { event: "*", schema: "public", table: "Outings" }, () => {
 				void queryClient.invalidateQueries({ queryKey: ["outings"] });
 			})
 			.subscribe((status, error) => {
