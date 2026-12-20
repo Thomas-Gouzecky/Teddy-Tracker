@@ -1,5 +1,6 @@
 "use client";
 
+import { Trash2 } from "lucide-react";
 import {
 	Card,
 	CardContent,
@@ -8,7 +9,6 @@ import {
 	CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { useFoods } from "@/hooks/foods/use-foods";
 import { useDeleteFood } from "@/hooks/foods/use-delete-food";
 import { useCreateFood } from "@/hooks/foods/use-create-food";
@@ -38,24 +38,27 @@ export default function FoodSection() {
 					</CardDescription>
 				</CardHeader>
 				<CardContent className="space-y-4 pt-6">
-					<form
-						onSubmit={(e) => {
-							e.preventDefault();
-							const formData = new FormData(e.currentTarget);
-							const item = formData.get("item") as string;
-							handleAddFood(item);
-							e.currentTarget.reset();
-						}}
-						className="flex flex-col gap-2 sm:flex-row"
-					>
-						<Input
-							type="text"
-							name="item"
-							placeholder="Enter food or treat"
-							className="sm:flex-1"
-						/>
-						<Button type="submit">Add Food</Button>
-					</form>
+					<div className="grid grid-cols-3 gap-2">
+						{["Kibble", "Denta", "Milkbone"].map((item) => (
+							<Button
+								key={item}
+								type="button"
+								className="h-12 min-w-0 px-1 text-sm font-bold sm:text-base"
+								disabled={createFoodMutation.isPending}
+								onClick={() => handleAddFood(item)}
+							>
+								{createFoodMutation.isPending &&
+								createFoodMutation.variables === item
+									? "Adding..."
+									: item}
+							</Button>
+						))}
+					</div>
+					{createFoodMutation.isError && (
+						<p role="alert" className="text-sm text-destructive">
+							Unable to add food: {createFoodMutation.error.message}
+						</p>
+					)}
 					<ul className="divide-y rounded-lg border">
 						{isLoading && (
 							<li className="px-3 py-4 text-sm text-muted-foreground">
@@ -88,11 +91,15 @@ export default function FoodSection() {
 								</div>
 								<Button
 									type="button"
-									variant="outline"
-									size="sm"
+									variant="ghost"
+									size="icon-lg"
+									className="text-muted-foreground hover:text-destructive"
+									aria-label={`Delete ${food.item}`}
+									title={`Delete ${food.item}`}
+									disabled={deleteFoodMutation.isPending}
 									onClick={() => handleDeleteFood(food.id)}
 								>
-									Delete
+									<Trash2 aria-hidden="true" />
 								</Button>
 							</li>
 						))}

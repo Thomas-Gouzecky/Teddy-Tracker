@@ -9,7 +9,10 @@ export function useCreateFood() {
 	return useMutation({
 		mutationFn: foodService.addFood,
 
-		onSuccess: () => {
+		onSuccess: (food) => {
+			queryClient.setQueryData<Food[]>(["foods"], (foods) =>
+				[food, ...(foods ?? []).filter((existingFood) => existingFood.id !== food.id)],
+			);
 			queryClient.invalidateQueries({
 				queryKey: ["foods"],
 			});
