@@ -1,8 +1,19 @@
 "use client";
 
 import { useCreatePerson } from "@/hooks/people/use-create-people";
+import { Button } from "@/components/ui/button";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 
-export default function AddNewUserForm() {
+type AddNewUserFormProps = {
+	onSuccess?: () => void;
+	variant?: "card" | "plain";
+};
+
+export default function AddNewUserForm({
+	onSuccess,
+	variant = "card",
+}: AddNewUserFormProps) {
 	const createPersonMutation = useCreatePerson();
 
 	const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -15,41 +26,43 @@ export default function AddNewUserForm() {
 
 		createPersonMutation.mutate(
 			{ name: name.trim(), avatar_url: null },
-			{ onSuccess: () => form.reset() },
+			{
+				onSuccess: () => {
+					form.reset();
+					onSuccess?.();
+				},
+			},
 		);
 	};
 
 	return (
-		<div className="bg-white p-4 rounded shadow-md">
-			<h2 className="text-xl font-bold mb-4">Add New User</h2>
-			<form onSubmit={handleSubmit}>
-				<div className="mb-4">
-					<label
-						htmlFor="name"
-						className="block text-gray-700 font-bold mb-2"
-					>
-						Name
-					</label>
-					<input
+		<div
+			className={
+				variant === "card"
+					? "space-y-4 rounded-lg border bg-card p-4 shadow-sm"
+					: "space-y-4"
+			}
+		>
+			{variant === "card" && (
+				<h2 className="text-xl font-bold">Add New User</h2>
+			)}
+			<form onSubmit={handleSubmit} className="space-y-4">
+				<Field>
+					<FieldLabel htmlFor="new-user-name">Name</FieldLabel>
+					<Input
 						type="text"
-						id="name"
+						id="new-user-name"
 						name="name"
+						autoComplete="name"
 						required
-						className="border border-gray-300 rounded px-2 py-1 w-full"
 					/>
-				</div>
-				<button
-					type="submit"
-					disabled={createPersonMutation.isPending}
-					className="bg-blue-500 text-white px-4 py-2 rounded"
-				>
+				</Field>
+				<Button type="submit" disabled={createPersonMutation.isPending}>
 					{createPersonMutation.isPending ? "Adding..." : "Add User"}
-				</button>
+				</Button>
 			</form>
 			{createPersonMutation.isError && (
-				<p role="alert" className="mt-2 text-red-600">
-					{createPersonMutation.error.message}
-				</p>
+				<FieldError>{createPersonMutation.error.message}</FieldError>
 			)}
 		</div>
 	);

@@ -1,10 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, UserRound } from "lucide-react";
+import { ChevronDown, UserPlus, UserRound } from "lucide-react";
 import { useCreateOuting } from "@/hooks/outings/use-create-outing";
 import { usePeople } from "@/hooks/people/use-people";
+import AddNewUserForm from "@/app/users/addNewUserForm";
 import { Button } from "@/components/ui/button";
+import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogHeader,
+	DialogTitle,
+} from "@/components/ui/dialog";
 import {
 	Avatar,
 	AvatarBadge,
@@ -43,6 +51,7 @@ export default function AddOutingForm() {
 	const [pee, setPee] = useState(false);
 	const [poop, setPoop] = useState(false);
 	const [peoplePickerOpen, setPeoplePickerOpen] = useState(false);
+	const [createUserDialogOpen, setCreateUserDialogOpen] = useState(false);
 
 	const isFormLocked = createOutingMutation.isPending;
 	const isPersonSelectDisabled =
@@ -118,19 +127,33 @@ export default function AddOutingForm() {
 							</PopoverTrigger>
 							<PopoverContent
 								align="start"
-								className="max-h-72 w-72 overflow-y-auto"
+								className="max-h-72 w-80 max-w-[calc(100vw-2rem)] overflow-y-auto"
 							>
-								<PopoverTitle className="px-1">Choose a person</PopoverTitle>
-								<div className="grid grid-cols-4 gap-2">
+								<div className="flex items-center justify-between px-3">
+									<PopoverTitle>Choose a person</PopoverTitle>
+									<Button
+										type="button"
+										variant="ghost"
+										size="icon"
+										aria-label="Create new user"
+										title="Create new user"
+										onClick={() => {
+											setPeoplePickerOpen(false);
+											setCreateUserDialogOpen(true);
+										}}
+									>
+										<UserPlus aria-hidden="true" />
+									</Button>
+								</div>
+								<div className="flex flex-col gap-1">
 									{users?.map((user) => (
 										<Button
 											key={user.id}
 											type="button"
 											variant="ghost"
-											size="icon-lg"
-											className={`size-12 rounded-full p-0 ${
+											className={`h-14 w-full justify-start gap-3 px-3 text-left ${
 												personId === user.id
-													? "ring-2 ring-primary ring-offset-2"
+													? "bg-accent text-accent-foreground"
 													: ""
 											}`}
 											disabled={isFormLocked}
@@ -151,11 +174,31 @@ export default function AddOutingForm() {
 													{getInitials(user.name)}
 												</AvatarFallback>
 											</Avatar>
+											<span className="min-w-0 flex-1 truncate font-medium">
+												{user.name}
+											</span>
 										</Button>
 									))}
 								</div>
 							</PopoverContent>
 						</Popover>
+						<Dialog
+							open={createUserDialogOpen}
+							onOpenChange={setCreateUserDialogOpen}
+						>
+							<DialogContent>
+								<DialogHeader>
+									<DialogTitle>Create a new user</DialogTitle>
+									<DialogDescription>
+										Add a name to create a person for tracking outings.
+									</DialogDescription>
+								</DialogHeader>
+								<AddNewUserForm
+									variant="plain"
+									onSuccess={() => setCreateUserDialogOpen(false)}
+								/>
+							</DialogContent>
+						</Dialog>
 					</Field>
 
 					<div className="grid min-w-0 flex-1 grid-cols-3 gap-1.5 sm:gap-3">

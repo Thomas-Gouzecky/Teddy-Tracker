@@ -23,6 +23,7 @@ import {
 
 type Corner = "top-left" | "top-right" | "bottom-left" | "bottom-right";
 const MENU_INSET = 24;
+const DRAG_THRESHOLD = 8;
 
 type DragState = {
 	pointerId: number;
@@ -97,7 +98,7 @@ export default function AppMenu() {
 		if (!drag || drag.pointerId !== event.pointerId) return;
 
 		if (!drag.moved) {
-			if (Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) <= 4) return;
+			if (Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) <= DRAG_THRESHOLD) return;
 			drag.moved = true;
 			setIsDragging(true);
 			setMenuOpen(false);
@@ -125,11 +126,14 @@ export default function AppMenu() {
 				{ corner: "bottom-left", left: MENU_INSET, top: maxTop },
 				{ corner: "bottom-right", left: maxLeft, top: maxTop },
 			];
-			const nearest = positions.reduce((best, position) => {
-				const distance = Math.hypot(position.left - drag.left, position.top - drag.top);
-				const bestDistance = Math.hypot(best.left - drag.left, best.top - drag.top);
-				return distance < bestDistance ? position : best;
-			});
+			const nearest = positions.reduce(
+				(best, position) => {
+					const distance = Math.hypot(position.left - drag.left, position.top - drag.top);
+					const bestDistance = Math.hypot(best.left - drag.left, best.top - drag.top);
+					return distance < bestDistance ? position : best;
+				},
+				positions.find((position) => position.corner === corner) ?? positions[0],
+			);
 			setCorner(nearest.corner);
 			setPosition({ left: nearest.left, top: nearest.top });
 			suppressClickRef.current = true;
