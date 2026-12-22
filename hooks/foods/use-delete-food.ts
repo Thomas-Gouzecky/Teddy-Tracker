@@ -1,6 +1,7 @@
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 import { foodService } from "@/services/foodService";
 
 export function useDeleteFood() {
@@ -10,6 +11,7 @@ export function useDeleteFood() {
 		mutationFn: foodService.deleteFood,
 
 		onSuccess: () => {
+			toast.success("Food deleted successfully");
 			queryClient.invalidateQueries({
 				queryKey: ["foods"],
 			});
